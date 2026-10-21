@@ -8,43 +8,83 @@
 #include <iostream>
 #include <iterator>
 #include <stdexcept>
+#include "Node.h"
 
 template<typename Data>
 void LinkedList<Data>::add_to_front(const Data& data) {
-    // your code
+    Node<Data>* new_node = new Node<Data>();
+    new_node->data = data;
+    new_node->next = head;
+    head = new_node;
+    ++size;
 }
 
 template<typename Data>
 void LinkedList<Data>::remove_from_front() {
-    // your code
+    if (head == nullptr) throw std::out_of_range("List is empty");
+    Node<Data>* temp = head;
+    head = head->next;
+    delete temp;
+    --size;
 }
 
 template<typename Data>
 void LinkedList<Data>::add_to_back(const Data& data) {
     // your code
+    Node<Data>* new_node = new Node<Data>();
+    new_node->data = data;
+    new_node->next = nullptr;
+    if (head == nullptr) head = new_node;
+    else {
+        Node<Data>* temp = head;
+        while (temp->next != nullptr) temp = temp->next;
+        temp->next = new_node;
+    }
+    ++size;
 }
 
 template<typename Data>
 void LinkedList<Data>::remove_from_back() {
     // your code
+    if (head == nullptr) throw std::out_of_range("List is empty");
+    if (head->next == nullptr) {
+        delete head;
+        head = nullptr;
+    } else {
+        Node<Data>* temp = head;
+        while (temp->next->next != nullptr) temp = temp->next;
+        delete temp->next;
+        temp->next = nullptr;
+    }
+    --size;
 }
 
 template<typename Data>
 Data& LinkedList<Data>::get(int index) {
     // your code
-    throw std::logic_error("LinkedList::get() is not implemented yet");
+    if (index < 0 || index >= size) throw std::out_of_range("LinkedList::get() index out of range");
+    Node<Data>* temp = head;
+    for (int i = 0; i < index; ++i) {
+        temp = temp->next;
+    }
+    return temp->data;
 }
 
 template<typename Data>
 const Data& LinkedList<Data>::get(int index) const {
     // your code
-    throw std::logic_error("LinkedList::get() is not implemented yet");
+    if (index < 0 || index >= size) throw std::out_of_range("LinkedList::get() index out of range");
+    Node<Data>* temp = head;
+    for (int i = 0; i < index; ++i) {
+        temp = temp->next;
+    }
+    return temp->data;
 }
 
 template<typename Data>
 int LinkedList<Data>::count() const {
     // your code
-    throw std::logic_error("LinkedList::count() is not implemented yet");
+    return size;
 }
 
 template<typename Data>
