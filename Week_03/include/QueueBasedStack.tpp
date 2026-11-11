@@ -12,7 +12,8 @@ QueueBasedStack<Data>::QueueBasedStack() {
 template<typename Data>
 void QueueBasedStack<Data>::push(const Data& data) {
     // Implementation goes here
-    (void) data;
+    q2.enqueue(data);
+    while (!q1.is_empty()) q2.enqueue(q1.dequeue());
 }
 
 template<typename Data>

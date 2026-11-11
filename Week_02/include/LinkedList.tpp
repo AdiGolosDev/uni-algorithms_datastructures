@@ -90,6 +90,17 @@ int LinkedList<Data>::count() const {
 template<typename Data>
 void LinkedList<Data>::reverse() {
     // your code
+    Node<Data>* current = head;
+    Node<Data>* prev = nullptr;
+    Node<Data>* next = nullptr;
+
+    while (current != nullptr) {
+        next = current->next;
+        current->next = prev;
+        prev = current;
+        current = next;
+    }
+    head = prev;
 }
 
 template<typename Data>
